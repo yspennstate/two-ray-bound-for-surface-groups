@@ -1,0 +1,606 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{array,longtable}
+\ifdefined\pdfglyphtounicode
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{producttext}{220F}
+\pdfglyphtounicode{productdisplay}{220F}
+\pdfglyphtounicode{summationtext}{2211}
+\pdfglyphtounicode{summationdisplay}{2211}
+\pdfglyphtounicode{integraltext}{222B}
+\pdfglyphtounicode{integraldisplay}{222B}
+\pdfglyphtounicode{uniontext}{22C3}
+\pdfglyphtounicode{uniondisplay}{22C3}
+\pdfglyphtounicode{intersectiontext}{22C2}
+\pdfglyphtounicode{intersectiondisplay}{22C2}
+\pdfglyphtounicode{coproducttext}{2210}
+\pdfglyphtounicode{coproductdisplay}{2210}
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{bracketleftBig}{005B}
+\pdfglyphtounicode{bracketrightBig}{005D}
+\pdfglyphtounicode{braceleftbig}{007B}
+\pdfglyphtounicode{bracerightbig}{007D}
+\pdfglyphtounicode{braceleftBig}{007B}
+\pdfglyphtounicode{bracerightBig}{007D}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{vextendsingle}{007C}
+\pdfglyphtounicode{vextenddouble}{2016}
+\pdfglyphtounicode{radicalbig}{221A}
+\pdfglyphtounicode{radicalBig}{221A}
+\pdfglyphtounicode{radicalbigg}{221A}
+\pdfglyphtounicode{radicalBigg}{221A}
+\pdfglyphtounicode{braceleftbigg}{007B}
+\pdfglyphtounicode{braceleftBigg}{007B}
+\pdfglyphtounicode{bracerightbigg}{007D}
+\pdfglyphtounicode{bracerightBigg}{007D}
+\pdfglyphtounicode{bracketleftbigg}{005B}
+\pdfglyphtounicode{bracketleftBigg}{005B}
+\pdfglyphtounicode{bracketrightbigg}{005D}
+\pdfglyphtounicode{bracketrightBigg}{005D}
+\pdfglyphtounicode{angbracketleftbig}{27E8}
+\pdfglyphtounicode{angbracketleftBig}{27E8}
+\pdfglyphtounicode{angbracketleftbigg}{27E8}
+\pdfglyphtounicode{angbracketleftBigg}{27E8}
+\pdfglyphtounicode{angbracketrightbig}{27E9}
+\pdfglyphtounicode{angbracketrightBig}{27E9}
+\pdfglyphtounicode{angbracketrightbigg}{27E9}
+\pdfglyphtounicode{angbracketrightBigg}{27E9}
+\pdfglyphtounicode{floorleftbig}{230A}
+\pdfglyphtounicode{floorleftBig}{230A}
+\pdfglyphtounicode{floorleftbigg}{230A}
+\pdfglyphtounicode{floorleftBigg}{230A}
+\pdfglyphtounicode{floorrightbig}{230B}
+\pdfglyphtounicode{floorrightBig}{230B}
+\pdfglyphtounicode{floorrightbigg}{230B}
+\pdfglyphtounicode{floorrightBigg}{230B}
+\pdfglyphtounicode{ceilingleftbig}{2308}
+\pdfglyphtounicode{ceilingleftBig}{2308}
+\pdfglyphtounicode{ceilingleftbigg}{2308}
+\pdfglyphtounicode{ceilingleftBigg}{2308}
+\pdfglyphtounicode{ceilingrightbig}{2309}
+\pdfglyphtounicode{ceilingrightBig}{2309}
+\pdfglyphtounicode{ceilingrightbigg}{2309}
+\pdfglyphtounicode{ceilingrightBigg}{2309}
+\pdfglyphtounicode{hatwide}{005E}
+\pdfglyphtounicode{hatwider}{005E}
+\pdfglyphtounicode{hatwidest}{005E}
+\pdfglyphtounicode{mapsto}{21A6}
+\pdfglyphtounicode{tildewide}{007E}
+\pdfglyphtounicode{tildewider}{007E}
+\pdfglyphtounicode{tildewidest}{007E}
+\pdfgentounicode=1
+\fi
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks,hyperfootnotes=false]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{example}[theorem]{Example}
+\title{At most two minimizing rays per direction on standard surface Cayley graphs}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Give the edges in a regular octagonal tiling, eight octagons at each vertex,
+independent uniform times on $[0,1]$. We prove that almost surely
+every direction carries at most two minimizing rays from a given vertex, and some
+direction carries two. Even allowing different starting vertices,
+there are at most two tails per direction, identifying rays that eventually coincide. The same holds for the standard Cayley graph
+of every closed orientable surface of genus at least two and a class
+of bounded laws that includes all nondegenerate uniform intervals
+of nonnegative times. The main estimate is planar. If three paths
+join two vertices at distance $D\ge2$ in the octagonal tiling
+and meet only at their endpoints, the
+two outer paths together have at least $34D-20$ edges. We count
+cycles to rule out the low passage time this would require.
+\end{abstract}
+
+\section{Two rays in one direction}\label{sec:directions}
+
+
+We prove an exact multiplicity bound for first-passage percolation on
+surface groups. We start with the graph and the meaning of a direction.
+
+\leavevmode\phantomsection\label{nt:d1}For a closed orientable surface of genus $g\ge2$, set $s=4g$.
+Use the undirected Cayley graph $G$ for right multiplication by
+the generators and their inverses in
+\[
+ \left\langle a_1,b_1,\ldots,a_g,b_g\ \middle|\
+       \prod_{i=1}^{g}[a_i,b_i]=1\right\rangle,
+ \qquad [x,y]=xyx^{-1}y^{-1}.
+\]
+This is the graph of the regular tiling of the hyperbolic plane
+by $s$-gons, $s$ at each vertex \cite[\S5.4]{Bow}.
+Indeed the standard polygon for the surface has a single vertex
+after gluing. With angles $2\pi/s$, its lifts tile the universal
+cover without an angle defect.
+
+\leavevmode\phantomsection\label{nt:d2}Fix a root $o$. Write $D(x,y)$ for distance with unit edge lengths.
+Independently on each edge $e$, put a copy $X_e$ of a random variable
+$X$. A path $P$ of $|P|$ edges has time $T(P)=\sum_{e\in P}X_e$,
+counting repetitions. A minimizing ray is an infinite simple path
+each of whose finite segments has least time among paths with the
+same endpoints.
+
+\leavevmode\phantomsection\label{nt:d3}Two rays $(x_i)$ and $(y_j)$ have the same direction when
+\[
+ (x_i\mid y_j)_o\longrightarrow\infty
+   \quad\text{as } i,j\longrightarrow\infty\text{ independently},
+ \qquad
+ (x\mid y)_o=\frac{D(o,x)+D(o,y)-D(x,y)}2 .
+\]
+The multiplicity of a direction in the boundary $\partial G$
+counts distinct minimizing rays from $o$ to that direction.
+Changing the base of the product changes it by at most the distance
+between the bases. We may thus compare rays with different roots.
+
+\leavevmode\phantomsection\label{nt:d4}Two rays are in the same tail class if they agree after deleting
+a finite initial segment of each, possibly of different lengths.
+
+\leavevmode\phantomsection\label{nt:d5}Put
+\[
+ B=\frac{s^2-4s+2}{2},\qquad M=\frac{3s}{4}.
+\]
+\begin{theorem}\label{thm:main}
+Let $X$ have an atomless law on $[0,1]$ and suppose that for some $u>0$,
+\begin{equation}\label{eq:law}
+ M\exp(u/B)\,\mathbb E\exp(-uX)<1.
+\end{equation}
+Almost surely, simultaneously at all roots, the maximum multiplicity
+is two. In each direction there are at most two tail classes
+among minimizing rays from all roots combined.
+\end{theorem}
+
+Thus two fastest routes can start at the same vertex, separate,
+and head for the same point at infinity. Three cannot.
+
+\leavevmode\phantomsection\label{nt:d6}In particular, the theorem applies to a uniform law on
+$[\ell,L]$ with $0\le\ell<L<\infty$. Dividing times by $L$
+preserves minimizers. The resulting variable stochastically dominates
+a uniform variable on $[0,1]$. At $u=B$ the left side of
+\eqref{eq:law} is therefore bounded by
+\[
+ \frac{M\mathrm e}{B}(1-\exp(-B))<\frac{6\mathrm e}{17}<1,
+\]
+since $B/s$ increases for $s\ge8$. The condition also holds for
+every atomless law on $[1/B,1]$. Indeed $\exp(-u(X-1/B))$
+converges boundedly to zero almost surely as $u$ tends to infinity.
+
+Basu and Mj ask whether the multiplicity in the forward tree is
+at most one plus the topological dimension of the boundary
+\cite[Question 6.5]{RT}. In \cite{BM} they show that the maximum
+is finite (Theorem~4.8). Their Assumption~1.1 holds by atomlessness
+and boundedness. The boundary here is a circle
+\cite[Example 2.25(4)]{KB}, so it has dimension one. On a single
+event of full probability, the rays of the forward tree converge
+to boundary points and every boundary point is reached
+\cite[Theorems 2.11 and 3.11, Remark 3.12]{BM}. On this event
+some direction has multiplicity at least two
+\cite[Theorems 3.14 and 3.27]{BM}. It remains to exclude three rays even when their common direction is chosen
+after seeing the times.
+
+Three such rays would enclose a long strip between two short connections. In the octagonal
+tiling the two sides together would have to traverse at least
+34 edges for each unit of separation of the ends, up to an
+additive constant. Yet the sides are made mostly of minimizing
+segments. Even when edge times can be arbitrarily small,
+almost surely such long cycles through a fixed vertex cost too much.
+
+\section{The two outer paths}\label{sec:disk}
+
+
+\leavevmode\phantomsection\label{nt:d7}Let $C$ be a simple cycle of $h$ edges. Fill it with the tiling
+inside it. Write $I,E,F$ for the numbers of interior vertices,
+edges including the boundary, and faces in this finite disk.
+At a boundary vertex $z$ let $\deg_C(z)$ count the incident
+edges in the disk and put $S=\sum_{z\in C}(\deg_C(z)-2)$.
+Euler's formula and the two incidence counts give
+\[
+ I+h-E+F=1,\qquad sF=2E-h,\qquad 2E=sI+2h+S .
+\]
+Eliminating $E,F$ gives
+\begin{equation}\label{eq:disk}
+ h=\frac{s(s-4)}{2}I+s+\frac{s-2}{2}S.
+\end{equation}
+In particular every cycle has length at least $s$.
+
+\begin{lemma}\label{lem:disk}
+\leavevmode\phantomsection\label{nt:d8}Let three simple paths with the same two ends be pairwise
+disjoint except at those ends. Suppose that the distance $D$
+between the ends is at least two. The two paths on the boundary
+of the unbounded face of their union form a cycle of length
+\[
+ h\ge 2B(D-1)+2s-2 .
+\]
+\end{lemma}
+
+\begin{proof}
+The union is a subdivision of the graph with two vertices and three
+parallel edges. Its outer boundary is a simple cycle $C$ made of
+two paths. The third lies inside $C$ except at the ends.
+
+\leavevmode\phantomsection\label{nt:d9}In the subgraph induced by the interior vertices choose a shortest
+path $Q$ between the first and last interior vertices of the third
+path. If these coincide use just that vertex. The number $t$ of
+vertices on $Q$ is at least $D-1$, since two more edges join $Q$
+to the common ends. The path has no chords. Each interior vertex
+off $Q$ has at most one neighbor on $Q$. Two neighbors at least
+three steps apart give a shortcut, and neighbors one or two steps
+apart give a cycle of length at most four.
+
+Exactly $st-2(t-1)$ edges leave $Q$. At most $I-t$ of them go to
+other interior vertices. All the others contribute to $S$, so
+$S\ge (s-2)t+2-(I-t)$. Substitution into \eqref{eq:disk} gives
+\[
+ h\ge\frac{s^2-5s+2}{2} I+
+       \frac{(s-1)(s-2)}{2}t+2s-2
+   \ge 2Bt+2s-2 .
+\]
+The last inequality uses $I\ge t$ and $s\ge8$.
+\end{proof}
+
+For $s=8$ the bound reads $h\ge34(D-1)+14=34D-20$.
+The coefficient $34$ comes from counting the edges leaving
+the middle path as well as its vertices.
+
+
+\section{The cost of long cycles}\label{sec:cost}
+
+
+\leavevmode\phantomsection\label{nt:d10}A finite vertex set $W$ spans at most $s|W|/(s-2)$ edges.
+To see this, remove the bridges. In a bridgeless piece with an
+edge, every face boundary contains a cycle of length at least $s$.
+The piece has at most
+$s(|W'|-2)/(s-2)$ edges by Euler's formula, where $W'$ is its
+vertex set. An isolated vertex has no edges. The bound
+$s(|W'|-1)/(s-2)$ therefore holds for both kinds of piece and
+is preserved when joining two pieces by a bridge. Thus the
+edge boundary $\partial_E W$ satisfies
+\[
+ |\partial_E W|\ge \kappa |W|,\qquad
+ \kappa=\frac{s(s-4)}{s-2}.
+\]
+
+\leavevmode\phantomsection\label{nt:d11}We use the edge expansion estimate of Biggs, Mohar and
+Shawe-Taylor \cite[Theorem 3.2]{BMS}. Here is the calculation.
+Let $A$ be the adjacency operator and take any finitely supported
+real function $f$. Integrate the boundary bound over the sets
+$\{x:f(x)^2>v\}$ for $v\ge0$. Summing over unordered edges,
+then applying Cauchy--Schwarz, gives
+\begin{align*}
+ \kappa\|f\|_2^2
+ &\le \sum_{\{x,y\}:\,x\sim y} |f(x)^2-f(y)^2|\\
+ &\le \big(s^2\|f\|_2^4-\langle f,Af\rangle^2\big)^{1/2}.
+\end{align*}
+Indeed the two squared factors are the edge sums of the squared
+differences and squared sums. By self-adjointness,
+\[
+ \|A\|\le\sqrt{s^2-\kappa^2}=\frac{2s\sqrt{s-3}}{s-2}
+   \le M.
+\]
+The last ratio after division by $s$ is decreasing for $s\ge8$.
+Each diagonal entry of $A^h$ counts the closed walks of length
+$h$ at one vertex, so there are at most $M^h$ such walks.
+
+\leavevmode\phantomsection\label{nt:d12}By \eqref{eq:law}, choose $\alpha>1/B$ close enough to $1/B$
+that $M\exp(u\alpha)\mathbb E\exp(-uX)<1$. For fixed $w$,
+\[
+ \mathbb P\big(\text{some simple cycle }C\text{ through }w
+           \text{ has }|C|=h,\ T(C)\le\alpha h\big)
+ \le \big(M\exp(u\alpha)\mathbb E\exp(-uX)\big)^h .
+\]
+We counted walks only to bound the number of cycles. The exponential
+estimate uses independence on each simple cycle. By Borel--Cantelli
+and countability, almost surely at every vertex all sufficiently
+long simple cycles through it cost more than $\alpha$ per edge.
+
+\leavevmode\phantomsection\label{nt:d13}Similarly choose $\lambda>0$ large and then $c>0$ small so that
+$s\exp(\lambda c)\mathbb E\exp(-\lambda X)<1$. This is possible
+because there is no mass at zero. Counting at most $s^j$ simple
+paths of length $j$ from any fixed root shows that almost surely
+all sufficiently long such paths cost more than $cj$. Since
+$X\le1$, every minimizing ray then satisfies
+\begin{equation}\label{eq:escape}
+ D(o,x_j)\ge cj \quad\text{for all sufficiently large }j .
+\end{equation}
+The path estimate also gives existence of finite minimizers. Only
+finitely many simple competitors can cost at most the time of a
+given path, and times are positive almost surely. Distinct simple
+paths with the same ordered endpoints differ on an edge, so their
+times differ almost surely by atomlessness. All these conclusions
+hold together for every root, by countability.
+
+\section{Joining the tails}\label{sec:join}
+
+
+\leavevmode\phantomsection\label{nt:d14}View each edge as a unit interval for $D$. The graph is
+hyperbolic \cite[\S5.4]{Bow}. Fix $\delta$ so that each side
+of a geodesic triangle lies within $\delta$ of the other two.
+We need a bound that depends only on the radius, since the
+prefix used to compare two directions can be arbitrarily long.
+
+\begin{lemma}\label{lem:chord}
+\leavevmode\phantomsection\label{nt:d15}Suppose a ray satisfies \eqref{eq:escape}. For any $m\ge1$ let
+$p$ be a point at distance $n$ from $o$ on a unit-metric
+geodesic from $o$ to $x_m$. Some vertex of the ray is within
+$O(\log(n+2))$ of $p$, uniformly in $m$.
+\end{lemma}
+
+\begin{proof}
+\leavevmode\phantomsection\label{nt:d16}For $m=1$ the claim is immediate. Otherwise split the chord from
+$o$ to $x_m$ at index $1$, using the triangle with third vertex $x_1$.
+Thinness puts $p$ within $\delta$ of one of the new chords.
+If the chord is the first edge we are done. Otherwise split the remaining
+chord at $x_2$, then at $x_4$, doubling the index at each step. Follow a
+point within $\delta$ of the previous one until we take a left
+block or the next split index is at least $m$. For a block from index $2^k$ to $\min(2^{k+1},m)$
+this uses at most $k+2$ steps. Bisect the block of indices,
+rounding at integers, and follow the same rule down to one edge
+in at most $k$ more steps. Rounding to a vertex gives
+\[
+ D(p,x_j)\le(2k+2)\delta+1,\qquad k\le\log_2 j .
+\]
+For large $j$, \eqref{eq:escape} gives
+$cj\le n+(2\log_2 j+2)\delta+1$, so $j=O(n+1)$.
+Substituting this in the distance bound proves the claim.
+Increasing the constant covers bounded $j$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Work on the event from Section~\ref{sec:cost}. If two minimizing
+rays have infinitely many common vertices, fix one common vertex and take
+others arbitrarily far along both rays. The segments between them
+coincide by finite uniqueness. Thus the rays have the same tail.
+At a single root distinct minimizing rays cannot meet again after
+separating, so it suffices to bound the number of tail classes.
+
+Suppose three different classes have one direction. Choose
+representatives and trim their prefixes past all pairwise
+intersections. The resulting three rays are disjoint.
+
+\leavevmode\phantomsection\label{nt:d17}Choose any finite tree $K$ joining their new roots. Fix a base $o$
+in $K$. Use the last visit of each ray to $K$. For each large
+integer $n$, choose one endpoint far enough along each ray that
+all three pairwise Gromov products exceed $n+2\delta+1$.
+Take unit-metric geodesics from $o$ to these endpoints. The point
+$p$ at radius $n$ on the first is within $\delta$ of each of
+the other two geodesics. Indeed each point on the opposite side
+of either triangle has distance from $o$ at least the corresponding
+Gromov product, by the triangle inequality.
+
+For each endpoint, also take a chord to the corresponding ray's
+own root. The side from that root to $o$ has bounded length,
+so thinness puts a point of the new chord within $2\delta$ of
+$p$ for large $n$. Its distance from its own root differs from
+$n$ by a bounded amount. Each trimmed ray satisfies \eqref{eq:escape}
+from its own root. Lemma~\ref{lem:chord} gives three ray vertices within
+$O(\log(n+2))$ of $p$. Connect them by shortest paths to the
+first vertex and take a spanning tree $L_n$ of the union.
+It has $O(\log(n+2))$ edges, all at distance
+$n+O(\log(n+2))$ from $o$. For large $n$ it misses $K$ and
+all initial segments through the last visits. On each ray retain
+the portion from its last visit to $K$ to its first subsequent
+visit to $L_n$. Their interiors avoid both trees and one another.
+
+\leavevmode\phantomsection\label{nt:d18}In each tree take the median of its three contact vertices,
+the common point of the three pairwise tree paths. The three arms
+from a median are disjoint except there, even if one arm is empty.
+Call the medians $w$ in $K$ and $z_n$ in $L_n$. The former is fixed.
+Joining the retained portions to the medians yields three paths
+between them, disjoint except at the ends, with
+\[
+ r=D(w,z_n)=n+O(\log(n+2)).
+\]
+Each retained portion costs at most the distance between its
+contacts, by minimality and the unit upper bound on times.
+That distance is at most $r$ plus the combined edge count of
+the two trees. The arms themselves cost only another
+$O(\log(n+2))$.
+
+The outer cycle passes through the fixed vertex $w$. Its length
+tends to infinity by Lemma~\ref{lem:disk}. Applying the cycle
+estimate at $w$ gives, for all sufficiently large $n$,
+\[
+ \alpha\big(2B(r-1)+2s-2\big)< T(C)
+       \le 2r+O(\log(n+2)).
+\]
+This contradicts $\alpha B>1$. The event used here did not
+depend on the direction. Intersecting with the lower bound of
+\cite[Theorem 3.27]{BM} for the countably many roots proves the theorem.
+\end{proof}
+
+
+\section{What happens with ties}\label{sec:ties}
+
+
+\begin{example}
+\leavevmode\phantomsection\label{nt:d19}For constant unit times in genus two, write $a,b,c,d$ for
+the generators in order. The blocks
+\[
+ U=aba^{-1}b^{-1},\qquad V=dcd^{-1}c^{-1}
+\]
+represent the same element. Fixing $a,b$ and sending $c$ to $b$
+and $d$ to $a$ gives a homomorphism to the free group on $a,b$.
+It sends every concatenation of the two blocks to a freely
+reduced repetition of $U$. Each letter maps to a letter. A shorter path between the ends
+of any segment would shorten a reduced word in the free group. The two first letters are distinct
+already in the abelianization. All the rays meet after every
+block, so their products at depths $i,j$ are at least
+$4\lfloor\min(i,j)/4\rfloor$. A single direction now carries a
+continuum of rays.
+\end{example}
+
+\section*{Open problems}
+\begin{enumerate}
+\item Does the conclusion hold for every atomless law on $[0,1]$?
+The escape estimate still works, but the cycle estimate may give a
+cost lower bound smaller than $1/B$.
+
+\item With independent mean-one exponential times, are there at most
+two tail classes in each direction on the octagonal tiling? The proof
+uses a deterministic upper bound for the time of each connecting
+edge. Long edges along a connection selected using the environment
+require a separate estimate.
+
+\item For uniform times on $[0,1]$, do all roots have the same set of
+directions with two rays? This is the base-point issue in
+\cite[Question 5.11]{BM}. Bounding the number of tail classes does
+not show that both tails can be reached by minimizing rays from any
+given root.
+
+\item In the octagonal tiling, what is the largest coefficient of $D$
+valid up to an additive constant in Lemma~\ref{lem:disk}?
+The count treats neighbors off the middle path separately, without
+using restrictions on how consecutive faces can meet.
+
+\item Does the two-ray conclusion persist for uniform times on
+$[0,1]$ if one adds the product of the first two generators and
+its inverse to the generating set? The face sizes change and the
+disk identity \eqref{eq:disk} no longer applies in this form.
+\end{enumerate}
+
+\section*{Code and data availability}
+The proof uses no external data or computer calculation. The
+\href{https://github.com/yspennstate/two-ray-bound-for-surface-groups}{repository for this paper}
+contains the source and the compiled paper. The research used
+Math Brain~\cite{MathBrainRepo}.
+
+\section*{Acknowledgments}
+The wider research project uses multiple AI agents, Claude (Anthropic) and Codex (OpenAI),
+connected to Math Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}.
+See also the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs,
+by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its
+education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+The author directed the research project and authorized publication.
+The question and the lower bound are due to Basu and Mj~\cite{RT,BM}.
+Four OpenAI Codex sessions contributed to this work. The first developed a
+three-path argument for uniform times on $[1,2]$ in genus two. The second
+audited that case. Working from the argument and the audit, the third
+strengthened the disk estimate and derived the cycle and chord estimates
+for the extension to other laws and genera and proved the bound for rays starting at different vertices.
+It also checked the references
+and prepared the manuscript and notation table. The fourth checked the
+extended argument, including the case of times arbitrarily close to zero.
+No proof assistant was used. The author takes responsibility for the
+claims, references and any remaining errors.
+
+\begin{thebibliography}{10}
+\bibitem{BM} R. Basu and M. Mj, \emph{Geodesic trees and exceptional
+directions in FPP on hyperbolic groups}, \emph{Adv. Math.} \textbf{498} (2026), 111030.
+Numbering follows \href{https://arxiv.org/abs/2412.03067v3}{arXiv:2412.03067v3}.
+\bibitem{RT} R. Basu and M. Mj, \emph{Random trees in hyperbolic FPP}.
+\href{https://arxiv.org/abs/2607.25567}{arXiv:2607.25567} (2026).
+\bibitem{BMS} N. L. Biggs, B. Mohar and J. Shawe-Taylor,
+\href{https://users.fmf.uni-lj.si/mohar/Reprints/1988/BM88_BLMS20_Biggs_SpectralRadius.pdf}{The spectral radius of infinite graphs},
+\emph{Bull. London Math. Soc.} \textbf{20} (1988), 116--120.
+\bibitem{Bow} B. H. Bowditch,
+\href{https://people.math.osu.edu/davis.12/courses/8800/bbowditch-ggtcourse.pdf}{A course on geometric group theory},
+October 2005, \S5.4, pp.~40--41.
+\bibitem{KB} I. Kapovich and N. Benakli,
+\emph{Boundaries of hyperbolic groups}.
+\href{https://arxiv.org/abs/math/0202286}{arXiv:math/0202286} (2002).
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math research brain, methods and examples}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research},
+October 2026. \href{https://github.com/yspennstate/math-brain-shared-auditable-memory}{Manuscript and source}. \href{https://github.com/yspennstate/math-brain-public/blob/main/papers/math-brain-2026-10-24/README.md}{Project record}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, methods and examples, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+
+
+\clearpage
+\section*{Table of notation}\label{tab:notation}
+\noindent Entries follow the argument. The section number opens the section and the page number opens the passage defining the symbol. Where a symbol changes meaning, look for its entry in the relevant section.
+\par\smallskip
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.255\linewidth}>{\raggedright\arraybackslash}p{.53\linewidth}>{\raggedright\arraybackslash}p{.17\linewidth}@{}}
+\hline
+\textbf{Symbol} & \textbf{Meaning in this passage} & \textbf{Where defined} \\
+\hline
+\endfirsthead
+\multicolumn{3}{@{}l}{\textbf{Table of notation} (continued)}\\[3pt]
+\hline
+\textbf{Symbol} & \textbf{Meaning in this passage} & \textbf{Where defined} \\
+\hline
+\endhead
+\hline
+\endfoot
+$g,s$ & Genus and common degree and face size, with $s=4g$. & \hyperref[sec:directions]{\S\,\ref*{sec:directions}}\enspace\hyperref[nt:d1]{p.\,\pageref*{nt:d1}} \\[1pt]
+$\pi$ & Circle constant in the polygon angle. & \hyperref[sec:directions]{\S\,\ref*{sec:directions}}\enspace\hyperref[nt:d1]{p.\,\pageref*{nt:d1}} \\[1pt]
+$G$ & Undirected right Cayley graph in the standard presentation. & \hyperref[sec:directions]{\S\,\ref*{sec:directions}}\enspace\hyperref[nt:d1]{p.\,\pageref*{nt:d1}} \\[1pt]
+$a_i,b_i,i$ & Generators for handle $i$ and its index. & \hyperref[sec:directions]{\S\,\ref*{sec:directions}}\enspace\hyperref[nt:d1]{p.\,\pageref*{nt:d1}} \\[1pt]
+$[x,y]$ & Commutator of the two group elements. & \hyperref[sec:directions]{\S\,\ref*{sec:directions}}\enspace\hyperref[nt:d1]{p.\,\pageref*{nt:d1}} \\[1pt]
+$1$ & Group identity in the presentation. & \hyperref[sec:directions]{\S\,\ref*{sec:directions}}\enspace\hyperref[nt:d1]{p.\,\pageref*{nt:d1}} \\[1pt]
+$o,x,y,D(x,y)$ & Root, two vertices and their edge-count distance. & \hyperref[sec:directions]{\S\,\ref*{sec:directions}}\enspace\hyperref[nt:d2]{p.\,\pageref*{nt:d2}} \\[1pt]
+$X,X_e,e$ & Common time variable and the copy on edge $e$. & \hyperref[sec:directions]{\S\,\ref*{sec:directions}}\enspace\hyperref[nt:d2]{p.\,\pageref*{nt:d2}} \\[1pt]
+$P,|P|,T(P)$ & Path, number of edges and total passage time. & \hyperref[sec:directions]{\S\,\ref*{sec:directions}}\enspace\hyperref[nt:d2]{p.\,\pageref*{nt:d2}} \\[1pt]
+$\mathbb E,\mathbb P$ & Expectation and probability for the independent times. & \hyperref[sec:directions]{\S\,\ref*{sec:directions}}\enspace\hyperref[nt:d2]{p.\,\pageref*{nt:d2}} \\[1pt]
+$(x\mid y)_o$ & Gromov product measured in edge-count distance. & \hyperref[sec:directions]{\S\,\ref*{sec:directions}}\enspace\hyperref[nt:d3]{p.\,\pageref*{nt:d3}} \\[1pt]
+$x_i,y_j,i,j$ & Vertices of two rays and their independent indices. & \hyperref[sec:directions]{\S\,\ref*{sec:directions}}\enspace\hyperref[nt:d3]{p.\,\pageref*{nt:d3}} \\[1pt]
+$\partial G$ & Boundary of the graph in the unit-edge metric. & \hyperref[sec:directions]{\S\,\ref*{sec:directions}}\enspace\hyperref[nt:d3]{p.\,\pageref*{nt:d3}} \\[1pt]
+$\text{tail class}$ & Rays agreeing after removing a finite prefix of each. & \hyperref[sec:directions]{\S\,\ref*{sec:directions}}\enspace\hyperref[nt:d4]{p.\,\pageref*{nt:d4}} \\[1pt]
+$s^2$ & Square of the degree, used to count edges. & \hyperref[sec:directions]{\S\,\ref*{sec:directions}}\enspace\hyperref[nt:d5]{p.\,\pageref*{nt:d5}} \\[1pt]
+$B,M$ & Half the leading distance coefficient and the walk-count bound. & \hyperref[sec:directions]{\S\,\ref*{sec:directions}}\enspace\hyperref[nt:d5]{p.\,\pageref*{nt:d5}} \\[1pt]
+$u$ & Positive parameter in the Laplace transform condition. & \hyperref[sec:directions]{\S\,\ref*{sec:directions}}\enspace\hyperref[nt:d5]{p.\,\pageref*{nt:d5}} \\[1pt]
+$\ell,L$ & Endpoints of a nondegenerate uniform time interval. & \hyperref[sec:directions]{\S\,\ref*{sec:directions}}\enspace\hyperref[nt:d6]{p.\,\pageref*{nt:d6}} \\[1pt]
+$\exp,\mathrm{e}$ & Exponential function and its base. & \hyperref[sec:directions]{\S\,\ref*{sec:directions}}\enspace\hyperref[nt:d6]{p.\,\pageref*{nt:d6}} \\[1pt]
+$C,h$ & Simple cycle and its length in edges. & \hyperref[sec:disk]{\S\,\ref*{sec:disk}}\enspace\hyperref[nt:d7]{p.\,\pageref*{nt:d7}} \\[1pt]
+$I,E,F$ & Numbers of strictly interior vertices, disk edges and tiled faces. & \hyperref[sec:disk]{\S\,\ref*{sec:disk}}\enspace\hyperref[nt:d7]{p.\,\pageref*{nt:d7}} \\[1pt]
+$S,\deg_C(z),z$ & Excess boundary degree, degree in the filled disk and a boundary vertex. & \hyperref[sec:disk]{\S\,\ref*{sec:disk}}\enspace\hyperref[nt:d7]{p.\,\pageref*{nt:d7}} \\[1pt]
+$D$ & Distance between the common ends of three paths. & \hyperref[sec:disk]{\S\,\ref*{sec:disk}}\enspace\hyperref[nt:d8]{p.\,\pageref*{nt:d8}} \\[1pt]
+$\text{outer paths}$ & The two paths bounding the unbounded face of the union. & \hyperref[sec:disk]{\S\,\ref*{sec:disk}}\enspace\hyperref[nt:d8]{p.\,\pageref*{nt:d8}} \\[1pt]
+$Q,t$ & Shortest interior path and its vertex count, including both ends. & \hyperref[sec:disk]{\S\,\ref*{sec:disk}}\enspace\hyperref[nt:d9]{p.\,\pageref*{nt:d9}} \\[1pt]
+$W,W',\partial_E W$ & Vertex set, piece vertex set and edges leaving the former. & \hyperref[sec:cost]{\S\,\ref*{sec:cost}}\enspace\hyperref[nt:d10]{p.\,\pageref*{nt:d10}} \\[1pt]
+$\kappa$ & Lower bound on edge boundary size per vertex. & \hyperref[sec:cost]{\S\,\ref*{sec:cost}}\enspace\hyperref[nt:d10]{p.\,\pageref*{nt:d10}} \\[1pt]
+$A,f,\|f\|_2$ & Adjacency operator, real function of finite support and its square-sum norm. & \hyperref[sec:cost]{\S\,\ref*{sec:cost}}\enspace\hyperref[nt:d11]{p.\,\pageref*{nt:d11}} \\[1pt]
+$\langle f,Af\rangle,\|A\|$ & Inner product with the adjacency image and operator norm on square-summable functions. & \hyperref[sec:cost]{\S\,\ref*{sec:cost}}\enspace\hyperref[nt:d11]{p.\,\pageref*{nt:d11}} \\[1pt]
+$x\sim y,\{x,y\}$ & Adjacency and an unordered edge. & \hyperref[sec:cost]{\S\,\ref*{sec:cost}}\enspace\hyperref[nt:d11]{p.\,\pageref*{nt:d11}} \\[1pt]
+$v$ & Level used for the squared function. & \hyperref[sec:cost]{\S\,\ref*{sec:cost}}\enspace\hyperref[nt:d11]{p.\,\pageref*{nt:d11}} \\[1pt]
+$\alpha$ & Lower bound on mean time along sufficiently long simple cycles. & \hyperref[sec:cost]{\S\,\ref*{sec:cost}}\enspace\hyperref[nt:d12]{p.\,\pageref*{nt:d12}} \\[1pt]
+$w$ & Fixed vertex through which cycles are counted. & \hyperref[sec:cost]{\S\,\ref*{sec:cost}}\enspace\hyperref[nt:d12]{p.\,\pageref*{nt:d12}} \\[1pt]
+$c,\lambda$ & Positive escape constant and Laplace parameter for paths. & \hyperref[sec:cost]{\S\,\ref*{sec:cost}}\enspace\hyperref[nt:d13]{p.\,\pageref*{nt:d13}} \\[1pt]
+$j,x_j$ & Number of edges from the root on the ray and vertex reached there. & \hyperref[sec:cost]{\S\,\ref*{sec:cost}}\enspace\hyperref[nt:d13]{p.\,\pageref*{nt:d13}} \\[1pt]
+$\delta$ & Thinness constant for geodesic triangles with unit edges. & \hyperref[sec:join]{\S\,\ref*{sec:join}}\enspace\hyperref[nt:d14]{p.\,\pageref*{nt:d14}} \\[1pt]
+$\log,O(\cdot)$ & Natural logarithm and a bound up to a constant independent of the radius and prefix length. & \hyperref[sec:join]{\S\,\ref*{sec:join}}\enspace\hyperref[nt:d14]{p.\,\pageref*{nt:d14}} \\[1pt]
+$m,x_m$ & Length and last vertex of the finite prefix. & \hyperref[sec:join]{\S\,\ref*{sec:join}}\enspace\hyperref[nt:d15]{p.\,\pageref*{nt:d15}} \\[1pt]
+$n,p$ & Chosen radius and the point on the chord at that radius. & \hyperref[sec:join]{\S\,\ref*{sec:join}}\enspace\hyperref[nt:d15]{p.\,\pageref*{nt:d15}} \\[1pt]
+$k,\log_2$ & Dyadic block index and binary logarithm. & \hyperref[sec:join]{\S\,\ref*{sec:join}}\enspace\hyperref[nt:d16]{p.\,\pageref*{nt:d16}} \\[1pt]
+$K,L_n$ & Fixed near tree and distant tree joining the three rays. & \hyperref[sec:join]{\S\,\ref*{sec:join}}\enspace\hyperref[nt:d17]{p.\,\pageref*{nt:d17}} \\[1pt]
+$n,p$ & Integer comparison radius and point on the first chord. & \hyperref[sec:join]{\S\,\ref*{sec:join}}\enspace\hyperref[nt:d17]{p.\,\pageref*{nt:d17}} \\[1pt]
+$w,z_n$ & Tree medians of the three contacts at the near and far ends. & \hyperref[sec:join]{\S\,\ref*{sec:join}}\enspace\hyperref[nt:d18]{p.\,\pageref*{nt:d18}} \\[1pt]
+$r$ & Unit-edge distance between the medians. & \hyperref[sec:join]{\S\,\ref*{sec:join}}\enspace\hyperref[nt:d18]{p.\,\pageref*{nt:d18}} \\[1pt]
+$a,b,c,d$ & The four genus-two generators in the example. & \hyperref[sec:ties]{\S\,\ref*{sec:ties}}\enspace\hyperref[nt:d19]{p.\,\pageref*{nt:d19}} \\[1pt]
+$U,V$ & Distinct blocks representing the same group element. & \hyperref[sec:ties]{\S\,\ref*{sec:ties}}\enspace\hyperref[nt:d19]{p.\,\pageref*{nt:d19}} \\[1pt]
+$i,j,\lfloor\cdot\rfloor$ & Depths on two rays and the integer floor. & \hyperref[sec:ties]{\S\,\ref*{sec:ties}}\enspace\hyperref[nt:d19]{p.\,\pageref*{nt:d19}} \\[1pt]
+\end{longtable}
+\endgroup
+
+\end{document}

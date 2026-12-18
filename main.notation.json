@@ -1,0 +1,127 @@
+{
+  "labels": {
+    "nt:d1": [
+      "1",
+      "1",
+      "section*.1"
+    ],
+    "nt:d10": [
+      "3",
+      "3",
+      "section*.10"
+    ],
+    "nt:d11": [
+      "3",
+      "3",
+      "section*.11"
+    ],
+    "nt:d12": [
+      "3",
+      "4",
+      "section*.12"
+    ],
+    "nt:d13": [
+      "3",
+      "4",
+      "section*.13"
+    ],
+    "nt:d14": [
+      "4",
+      "4",
+      "section*.14"
+    ],
+    "nt:d15": [
+      "3",
+      "4",
+      "section*.15"
+    ],
+    "nt:d16": [
+      "4",
+      "4",
+      "section*.16"
+    ],
+    "nt:d17": [
+      "4",
+      "5",
+      "section*.17"
+    ],
+    "nt:d18": [
+      "4",
+      "5",
+      "section*.18"
+    ],
+    "nt:d19": [
+      "4",
+      "5",
+      "section*.19"
+    ],
+    "nt:d2": [
+      "1",
+      "1",
+      "section*.2"
+    ],
+    "nt:d3": [
+      "1",
+      "1",
+      "section*.3"
+    ],
+    "nt:d4": [
+      "1",
+      "2",
+      "section*.4"
+    ],
+    "nt:d5": [
+      "1",
+      "2",
+      "section*.5"
+    ],
+    "nt:d6": [
+      "1",
+      "2",
+      "section*.6"
+    ],
+    "nt:d7": [
+      "2",
+      "2",
+      "section*.7"
+    ],
+    "nt:d8": [
+      "2",
+      "3",
+      "section*.8"
+    ],
+    "nt:d9": [
+      "2",
+      "3",
+      "section*.9"
+    ],
+    "sec:cost": [
+      "3",
+      "3",
+      "section.3"
+    ],
+    "sec:directions": [
+      "1",
+      "1",
+      "section.1"
+    ],
+    "sec:disk": [
+      "2",
+      "2",
+      "section.2"
+    ],
+    "sec:join": [
+      "4",
+      "4",
+      "section.4"
+    ],
+    "sec:ties": [
+      "5",
+      "5",
+      "section.5"
+    ]
+  },
+  "pdf": "45a8e3058da36d7be89abd8929577783eb17cb0fa3fd8d5aa4bcd3792c0a2a0e",
+  "source": "a695b5edf1287cc6a56b754c7e86f8b6fa76b6c09eff89600f566a092bef6ea5",
+  "version": "1.0"
+}
